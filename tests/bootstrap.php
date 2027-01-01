@@ -240,6 +240,44 @@ function wp_get_attachment_image_url( $id, $size = 'thumbnail' ) {
 	return $GLOBALS['mlab_blocks_test_attachments'][ $id ][ $size ] ?? false;
 }
 
+// Wie WordPress: <img> mit Massen und srcset, '' bei unbekannter ID; «lazy» ausser bei hoher Priorität.
+function wp_get_attachment_image( $id, $size = 'thumbnail', $icon = false, $attr = '' ) {
+	$file = $GLOBALS['mlab_blocks_test_attachments'][ $id ] ?? null;
+	if ( null === $file ) {
+		return '';
+	}
+	$sizes             = array(
+		'thumbnail' => array( 150, 150 ),
+		'large'     => array( 1024, 683 ),
+		'full'      => array( 2048, 1365 ),
+	);
+	[ $width, $height ] = $sizes[ $size ] ?? $sizes['large'];
+
+	$attr = array_merge(
+		array(
+			'src'    => $file[ $size ] ?? $file['large'],
+			'class'  => "attachment-$size size-$size",
+			'alt'    => $file['alt'],
+			'srcset' => $file['large'] . ' 1024w, ' . $file['thumbnail'] . ' 150w',
+			'sizes'  => "(max-width: {$width}px) 100vw, {$width}px",
+		),
+		(array) $attr
+	);
+	if ( ! array_key_exists( 'loading', $attr ) && 'high' !== ( $attr['fetchpriority'] ?? '' ) ) {
+		$attr['loading'] = 'lazy';
+	}
+	if ( empty( $attr['loading'] ) ) {
+		unset( $attr['loading'] );
+	}
+
+	$html = '<img width="' . $width . '" height="' . $height . '"';
+	foreach ( $attr as $name => $value ) {
+		$html .= ' ' . $name . '="' . esc_attr( $value ) . '"';
+	}
+
+	return $html . ' />';
+}
+
 function get_post_meta( $post_id, $key = '', $single = false ) {
 	return '_wp_attachment_image_alt' === $key ? ( $GLOBALS['mlab_blocks_test_attachments'][ $post_id ]['alt'] ?? '' ) : '';
 }

@@ -48,15 +48,25 @@ function mlab_blocks_crumbs( string $current ): string {
  * @param string               $content Innere Blöcke.
  */
 function mlab_blocks_render_seitenkopf( array $a, string $content ): string {
-	$dark                 = ! empty( $a['dark'] );
-	[ $bg_class, $style ] = mlab_blocks_background( $a['image'] ?? null, mlab_blocks_str( $a, 'preset' ) );
+	$dark = ! empty( $a['dark'] );
+
+	[ $bg_class, $style, $img ] = mlab_blocks_visual(
+		$a['image'] ?? null,
+		mlab_blocks_str( $a, 'preset' ),
+		'full',
+		array(
+			'alt'           => '',
+			'fetchpriority' => 'high',
+			'sizes'         => '100vw',
+		)
+	);
 	if ( ! empty( $a['subtle'] ) ) {
 		$style .= ( '' !== $style ? ';' : '' ) . 'opacity:.4';
 	}
 
 	$html = '<section class="sub' . ( $dark ? ' dark' : '' ) . '"' . ( $dark ? ' style="padding-bottom:clamp(3rem,8vw,5rem)"' : '' ) . '>';
-	if ( '' !== $bg_class || '' !== $style ) {
-		$html .= '<span class="art' . ( '' !== $bg_class ? ' ' . esc_attr( $bg_class ) : '' ) . '" aria-hidden="true"' . ( '' !== $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . '></span>';
+	if ( '' !== $bg_class . $style . $img ) {
+		$html .= '<span class="art' . ( '' !== $bg_class ? ' ' . esc_attr( $bg_class ) : '' ) . '" aria-hidden="true"' . ( '' !== $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . '>' . $img . '</span>';
 	}
 	$html .= '<div class="wrap">' . mlab_blocks_crumbs( mlab_blocks_str( $a, 'crumb' ) );
 
@@ -150,9 +160,12 @@ function mlab_blocks_render_text_bild( array $a ): string {
 
 	$html .= mlab_blocks_paragraphs( mlab_blocks_str( $a, 'text' ) );
 
-	[ $bg_class, $style ] = mlab_blocks_background( $a['image'] ?? null, mlab_blocks_str( $a, 'preset' ) );
-	if ( '' !== $bg_class || '' !== $style ) {
-		$alt   = '' !== mlab_blocks_str( $a, 'alt' ) ? mlab_blocks_str( $a, 'alt' ) : mlab_blocks_image_alt( $a['image'] ?? null );
+	$alt = '' !== mlab_blocks_str( $a, 'alt' ) ? mlab_blocks_str( $a, 'alt' ) : mlab_blocks_image_alt( $a['image'] ?? null );
+
+	[ $bg_class, $style, $img ] = mlab_blocks_visual( $a['image'] ?? null, mlab_blocks_str( $a, 'preset' ), 'large', array( 'alt' => $alt ) );
+	if ( '' !== $img ) {
+		$html .= '<figure class="photo">' . $img . '</figure>';
+	} elseif ( '' !== $bg_class || '' !== $style ) {
 		$html .= '<figure class="photo' . ( '' !== $bg_class ? ' ' . esc_attr( $bg_class ) : '' ) . '" role="img" aria-label="' . esc_attr( $alt ) . '"' . ( '' !== $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . '></figure>';
 	}
 
@@ -294,18 +307,23 @@ function mlab_blocks_render_galerie( array $a ): string {
 	);
 	$html    = $strip ? '<ul class="shots" aria-hidden="true">' : '<ul class="gallery">';
 	foreach ( mlab_blocks_items( $a, 'items' ) as $item ) {
-		[ $bg_class, $style ] = mlab_blocks_background( $item['image'] ?? null, (string) ( $item['preset'] ?? '' ) );
-		$style_attr           = '' !== $style ? ' style="' . esc_attr( $style ) . '"' : '';
+		// Der Bildstreifen ist Schmuck, seine Bilder bleiben ohne Beschreibung.
+		$alt = '';
+		if ( ! $strip ) {
+			$alt = trim( (string) ( $item['alt'] ?? '' ) );
+			$alt = '' !== $alt ? $alt : mlab_blocks_image_alt( $item['image'] ?? null );
+		}
+		[ $bg_class, $style, $img ] = mlab_blocks_visual( $item['image'] ?? null, (string) ( $item['preset'] ?? '' ), 'large', array( 'alt' => $alt ) );
+
+		$style_attr = '' !== $style ? ' style="' . esc_attr( $style ) . '"' : '';
 		if ( $strip ) {
-			$html .= '<li' . ( '' !== $bg_class ? ' class="' . esc_attr( $bg_class ) . '"' : '' ) . $style_attr . '></li>';
+			$html .= '<li' . ( '' !== $bg_class ? ' class="' . esc_attr( $bg_class ) . '"' : '' ) . $style_attr . '>' . $img . '</li>';
 			continue;
 		}
-		$alt   = trim( (string) ( $item['alt'] ?? '' ) );
-		$alt   = '' !== $alt ? $alt : mlab_blocks_image_alt( $item['image'] ?? null );
 		$size  = $formats[ (string) ( $item['format'] ?? '' ) ] ?? '';
 		$html .= '<li' . ( '' !== $size ? ' class="' . $size . '"' : '' ) . '><button type="button" class="g-item' . ( '' !== $bg_class ? ' ' . esc_attr( $bg_class ) : '' ) . '"' . $style_attr
 			/* translators: %s: Bildbeschreibung */
-			. ' aria-label="' . esc_attr( sprintf( __( 'Foto vergrössern: %s', 'mlab-blocks' ), $alt ) ) . '"></button></li>';
+			. ' aria-label="' . esc_attr( sprintf( __( 'Foto vergrössern: %s', 'mlab-blocks' ), $alt ) ) . '">' . $img . '</button></li>';
 	}
 
 	return $html . '</ul>';

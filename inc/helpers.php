@@ -151,6 +151,69 @@ function mlab_blocks_background( $image, string $preset ): array {
 }
 
 /**
+ * Bild als <img>: aus der Mediathek (mit srcset), sonst mit der gespeicherten Adresse, sonst ''.
+ *
+ * @param mixed                $image Bildfeld.
+ * @param string               $size  Bildgrösse.
+ * @param array<string, mixed> $attrs Weitere Attribute; sie gehen den Vorgaben vor.
+ */
+function mlab_blocks_image_tag( $image, string $size = 'large', array $attrs = array() ): string {
+	if ( ! is_array( $image ) ) {
+		return '';
+	}
+	// Bilder mit hoher Priorität werden nicht verzögert geladen.
+	$attrs = array_merge(
+		array(
+			'alt'     => mlab_blocks_image_alt( $image ),
+			'loading' => 'high' === ( $attrs['fetchpriority'] ?? '' ) ? false : 'lazy',
+		),
+		$attrs
+	);
+
+	if ( ! empty( $image['id'] ) ) {
+		$html = wp_get_attachment_image( (int) $image['id'], $size, false, $attrs );
+		if ( '' !== $html ) {
+			return $html;
+		}
+	}
+
+	$url = isset( $image['url'] ) ? esc_url( (string) $image['url'] ) : '';
+	if ( '' === $url ) {
+		return '';
+	}
+	$html = '<img src="' . $url . '"';
+	foreach ( $attrs as $name => $value ) {
+		if ( null !== $value && false !== $value ) {
+			$html .= ' ' . $name . '="' . esc_attr( (string) $value ) . '"';
+		}
+	}
+
+	return $html . '>';
+}
+
+/**
+ * Bild einer Hülle: neutral als <img>, sonst als Hintergrund. Ohne Bild bleibt die Klasse aus dem Design.
+ *
+ * @param mixed                $image  Bildfeld.
+ * @param string               $preset Klasse aus dem Design.
+ * @param string               $size   Bildgrösse des <img>.
+ * @param array<string, mixed> $attrs  Attribute des <img>.
+ * @return array{0: string, 1: string, 2: string} Zusätzliche Klasse, Stil-Angabe und <img>.
+ */
+function mlab_blocks_visual( $image, string $preset, string $size = 'large', array $attrs = array() ): array {
+	if ( mlab_blocks_is_neutral() ) {
+		$img = mlab_blocks_image_tag( $image, $size, $attrs );
+		if ( '' !== $img ) {
+			return array( '', '', $img );
+		}
+		$image = null;
+	}
+	[ $bg_class, $style ] = mlab_blocks_background( $image, $preset );
+
+	return array( $bg_class, $style, '' );
+}
+
+/**
  * Text mit Absätzen: Leerzeile trennt Absätze, einfache Auszeichnung ist erlaubt.
  *
  * @param string $text Text.
