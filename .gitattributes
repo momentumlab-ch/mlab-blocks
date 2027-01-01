@@ -1,0 +1,2 @@
+# HTML-Stand der Tests muss byte-gleich bleiben, auch unter Windows.
+tests/snapshots/*.html -text
