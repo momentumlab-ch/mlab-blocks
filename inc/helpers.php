@@ -72,19 +72,19 @@ function mlab_blocks_button_href( string $link, string $angebot ): string {
 /**
  * Ein Knopf.
  *
- * @param string $text  Text.
- * @param string $href  Link.
- * @param string $class Klassen.
- * @param string $style Inline-Stil (optional, aus dem Design).
+ * @param string $text    Text.
+ * @param string $href    Link.
+ * @param string $classes Klassen.
+ * @param string $style   Inline-Stil (optional, aus dem Design).
  */
-function mlab_blocks_button( string $text, string $href, string $class = 'btn btn-go', string $style = '' ): string {
+function mlab_blocks_button( string $text, string $href, string $classes = 'btn btn-go', string $style = '' ): string {
 	if ( '' === $text ) {
 		return '';
 	}
 
 	return sprintf(
 		'<a class="%1$s" href="%2$s"%3$s>%4$s</a>',
-		esc_attr( $class ),
+		esc_attr( $classes ),
 		esc_url( $href ),
 		'' !== $style ? ' style="' . esc_attr( $style ) . '"' : '',
 		esc_html( $text )
