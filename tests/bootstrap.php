@@ -21,7 +21,7 @@ $GLOBALS['mlab_blocks_test_env']     = array();
 $GLOBALS['mlab_blocks_test_attachments'] = array(
 	11 => array(
 		'large'     => 'https://site.test/wp-content/uploads/hof-1024x683.jpg',
-		'thumbnail' => 'https://site.test/wp-content/uploads/hof-150x150.jpg',
+		'thumbnail' => 'https://site.test/wp-content/uploads/hof-150x150.jpg?v=1&s=2',
 		'alt'       => 'Hof im Abendlicht',
 	),
 	12 => array(
@@ -37,7 +37,7 @@ $GLOBALS['mlab_blocks_test_posts'] = array(
 		'title'   => 'Angebot <em>&amp;</em> Preise',
 		'parent'  => 0,
 		'content' => '<!-- wp:mlab-blocks/seitenkopf {"crumb":"Angebot"} /-->',
-		'url'     => 'https://site.test/angebot/',
+		'url'     => 'https://site.test/angebot/?lang=de&v=2',
 	),
 	2 => array(
 		'title'   => 'Feste "draussen"',

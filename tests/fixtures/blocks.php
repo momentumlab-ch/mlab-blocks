@@ -36,8 +36,8 @@ $mlab_image_id = array(
 $mlab_image_url = array( 'url' => 'https://cdn.site.test/foto 1.jpg?a=1&b=2' );
 
 $mlab_head = array(
-	'title'          => 'Feiern in',
-	'highlight'      => 'Grindelwald',
+	'title'          => 'Feiern & "Festen" in',
+	'highlight'      => 'Grindelwald <Tal>',
 	'lead'           => $mlab_rich,
 	'chips'          => array( 'Hochzeit', '', 'Firmenfest & Apéro' ),
 	'button_text'    => 'Anfrage senden',
@@ -52,8 +52,8 @@ $mlab_head = array(
 	'subtle'         => true,
 	'dark'           => true,
 	'season'         => true,
-	'season_winter'  => 'Winterfest',
-	'season_summer'  => 'Sommerfest',
+	'season_winter'  => 'Winter & <Advent>',
+	'season_summer'  => 'Sommer "draussen"',
 );
 
 $mlab_reviews = array(
@@ -143,7 +143,7 @@ $mlab_cards = array(
 		'title'          => 'Brauerei <Führung>',
 		'title_link'     => 'https://site.test/brauerei/?a=1&b=2',
 		'text'           => $mlab_rich,
-		'prices'         => "pro Person | CHF 50.–\r\n\nGruppe | ab CHF 400.– | Zusatz\nauf Anfrage",
+		'prices'         => "pro Person & <Tag> | CHF 50.– \"netto\" & <inkl.>\r\n\nGruppe | ab CHF 400.– | Zusatz\nauf Anfrage",
 		'image'          => $mlab_image,
 		'preset'         => 'bg-beer',
 		'button_text'    => 'Anfragen',
@@ -175,10 +175,10 @@ $mlab_cards = array(
 $mlab_tiles = array(
 	array(
 		'title' => 'Mieten <alles>',
-		'bold'  => 'ab CHF 150.–',
+		'bold'  => 'ab <CHF> 150.– & mehr',
 		'text'  => 'Zelt & Bänke',
 		'link'  => '/mieten/?a=1&b=2',
-		'badge' => 'Neu',
+		'badge' => 'Neu & "frisch"',
 		'image' => $mlab_image,
 		'wide'  => true,
 	),
@@ -221,7 +221,7 @@ $mlab_menu = array(
 	array(
 		'group' => 'Vorspeisen & mehr',
 		'title' => 'Salat <bunt>',
-		'pax'   => 'ab 6 Pers.',
+		'pax'   => 'ab 6 Pers. & <mehr>',
 		'text'  => $mlab_rich,
 	),
 	array( 'title' => 'Brot' ),
@@ -235,8 +235,8 @@ $mlab_rent = array(
 	array(
 		'title' => 'Festbank "gross"',
 		'text'  => 'Holz & Stahl',
-		'price' => 'CHF 12.–',
-		'note'  => 'pro Tag',
+		'price' => 'CHF 12.– <netto>',
+		'note'  => 'pro Tag & "Stück"',
 	),
 	array( 'title' => 'Zelt' ),
 	array( 'title' => '' ),
@@ -266,7 +266,7 @@ $mlab_contacts = array(
 
 $mlab_facts = array(
 	array(
-		'bold' => 'CHF 95.–',
+		'bold' => 'CHF 95.– & <mehr>',
 		'text' => 'pro <Person> & Tag',
 	),
 	array( 'bold' => '3 h' ),
@@ -316,6 +316,13 @@ return array(
 	'anfrage-band-links'            => $mlab_fx( 'anfrage-band', array( 'side' => 'links', 'button_link' => '' ) + $mlab_band ),
 	'anfrage-band-nichts'           => $mlab_fx( 'anfrage-band', array( 'side' => 'nichts', 'text' => '' ) + $mlab_band ),
 	'anfrage-band-ohne-schritte'    => $mlab_fx( 'anfrage-band', array( 'steps' => array() ) + $mlab_band ),
+	'anfrage-band-ohne-links'       => $mlab_fx(
+		'anfrage-band',
+		array(
+			'side'  => 'links',
+			'links' => array(),
+		) + $mlab_band
+	),
 	'anfrage-band-leer'             => $mlab_fx( 'anfrage-band' ),
 
 	// Angebotskarten.
@@ -358,6 +365,43 @@ return array(
 	'bewertungen-leer'              => $mlab_fx( 'bewertungen' ),
 	'bewertungen-leer-mit-daten'    => $mlab_fx( 'bewertungen', array(), '', array( 'reviews' => $mlab_reviews ) ),
 	'bewertungen-hinweis-editor'    => $mlab_fx( 'bewertungen', array(), '', array( 'editor' => true ) ),
+	// Mehr als 9 verlangt (höchstens 9 erscheinen), Werte ausserhalb 0 bis 5.
+	'bewertungen-ueber-grenzen'     => $mlab_fx(
+		'bewertungen',
+		array( 'count' => '12' ),
+		'',
+		array(
+			'reviews' => array(
+				'rating'  => 7.3,
+				'count'   => 11,
+				'reviews' => array_map(
+					static fn( int $i ): array => array(
+						'name'   => "Gast $i",
+						'rating' => 1 === $i ? 9 : 5,
+						'text'   => "Text $i",
+					),
+					range( 1, 11 )
+				),
+			),
+		)
+	),
+	'bewertungen-unter-null'        => $mlab_fx(
+		'bewertungen',
+		array(),
+		'',
+		array(
+			'reviews' => array(
+				'rating'  => -2,
+				'reviews' => array(
+					array(
+						'name'   => 'Gast',
+						'rating' => 5,
+						'text'   => 'Gut.',
+					),
+				),
+			),
+		)
+	),
 
 	// Fakten.
 	'fakten-voll'                   => $mlab_fx(
@@ -511,6 +555,14 @@ return array(
 		'',
 		array( 'post_id' => 1 )
 	),
+	'seitenkopf-design-bild-dezent' => $mlab_fx(
+		'seitenkopf',
+		array(
+			'title'  => 'Nur Titel',
+			'preset' => 'bg-beer',
+			'subtle' => true,
+		)
+	),
 	'seitenkopf-titel-der-seite'    => $mlab_fx(
 		'seitenkopf',
 		array(
@@ -565,6 +617,7 @@ return array(
 	),
 	'text-bild-alt-vom-bild'        => $mlab_fx( 'text-bild', array( 'image' => $mlab_image ) ),
 	'text-bild-alt-aus-mediathek'   => $mlab_fx( 'text-bild', array( 'image' => array( 'id' => 11 ) ) ),
+	'text-bild-bildadresse'         => $mlab_fx( 'text-bild', array( 'image' => $mlab_image_url ) ),
 	'text-bild-leer'                => $mlab_fx( 'text-bild' ),
 
 	// Kundenstimme.
@@ -573,7 +626,7 @@ return array(
 		array(
 			'quote'  => $mlab_paras,
 			'name'   => $mlab_plain,
-			'detail' => 'Hochzeit, Juni 2026',
+			'detail' => 'Hochzeit & <Apéro>, "Juni" 2026',
 			'image'  => $mlab_image,
 		)
 	),
