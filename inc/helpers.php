@@ -8,6 +8,13 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Neutrale Darstellung: Das Theme meldet add_theme_support( 'mlab-blocks' ) an.
+ */
+function mlab_blocks_is_neutral(): bool {
+	return (bool) current_theme_supports( 'mlab-blocks' );
+}
+
+/**
  * Text eines Attributs, ohne Leerraum am Rand.
  *
  * @param array<string, mixed> $attrs Attribute.

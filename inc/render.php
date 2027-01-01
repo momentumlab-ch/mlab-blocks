@@ -62,7 +62,7 @@ function mlab_blocks_render_seitenkopf( array $a, string $content ): string {
 
 	$badge = mlab_blocks_str( $a, 'badge' );
 	if ( '' !== $badge ) {
-		$html .= '<span class="new" style="background:var(--aperol);color:var(--tinte)">' . esc_html( $badge ) . '</span>';
+		$html .= '<span class="new" style="background:var(--mlab-akzent,var(--aperol));color:var(--mlab-akzent-text,var(--tinte))">' . esc_html( $badge ) . '</span>';
 	}
 
 	$title     = mlab_blocks_str( $a, 'title' );
@@ -95,7 +95,8 @@ function mlab_blocks_render_seitenkopf( array $a, string $content ): string {
 	}
 
 	$html .= trim( $content ) . '</div>';
-	$html .= $dark ? '' : '<div class="mini-eq" aria-hidden="true"></div>';
+	// Der Equalizer gehört zum bisherigen Theme, neutral fällt er weg.
+	$html .= $dark || mlab_blocks_is_neutral() ? '' : '<div class="mini-eq" aria-hidden="true"></div>';
 
 	return $html . '</section>';
 }
@@ -226,7 +227,7 @@ function mlab_blocks_render_angebotskarten( array $a ): string {
 		if ( '' !== $more ) {
 			$buttons = '<div class="cta-row" style="margin-top:.5rem">'
 				. mlab_blocks_button( $more, (string) ( $item['more_link'] ?? '' ) )
-				. mlab_blocks_button( trim( (string) ( $item['button_text'] ?? '' ) ), $request, 'btn btn-ghost', 'color:var(--tinte)' )
+				. mlab_blocks_button( trim( (string) ( $item['button_text'] ?? '' ) ), $request, 'btn btn-ghost', 'color:var(--mlab-text,var(--tinte))' )
 				. '</div>';
 		} else {
 			$buttons = mlab_blocks_button( trim( (string) ( $item['button_text'] ?? '' ) ), $request, 'btn btn-go', 'justify-self:start;margin-top:.5rem' );
