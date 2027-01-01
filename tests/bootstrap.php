@@ -333,7 +333,28 @@ function parse_blocks( $content ) {
 }
 
 function is_singular() {
-	return true;
+	return $GLOBALS['mlab_blocks_test_env']['singular'] ?? true;
+}
+
+// Seite der aktuellen Anfrage: Inhalt aus der Umgebung.
+function get_queried_object() {
+	return (object) array( 'post_content' => $GLOBALS['mlab_blocks_test_env']['content'] ?? '' );
+}
+
+function has_block( $block_name, $post = null ) {
+	return str_contains( $post->post_content, '<!-- wp:' . $block_name . ' ' );
+}
+
+function wp_enqueue_style( $handle, ...$args ) {
+	$GLOBALS['mlab_blocks_test_assets']['style'][ $handle ] = $args;
+}
+
+function wp_enqueue_script( $handle, ...$args ) {
+	$GLOBALS['mlab_blocks_test_assets']['script'][ $handle ] = $args;
+}
+
+function wp_localize_script( $handle, $name, $data ) {
+	$GLOBALS['mlab_blocks_test_assets']['l10n'][ $name ] = $data;
 }
 
 function current_user_can( $capability ) {
@@ -346,3 +367,4 @@ require_once MLAB_BLOCKS_DIR . 'inc/helpers.php';
 require_once MLAB_BLOCKS_DIR . 'inc/render.php';
 require_once MLAB_BLOCKS_DIR . 'inc/blocks.php';
 require_once MLAB_BLOCKS_DIR . 'inc/schema.php';
+require_once MLAB_BLOCKS_DIR . 'inc/front.php';

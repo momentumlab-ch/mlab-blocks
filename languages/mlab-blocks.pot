@@ -27,3 +27,19 @@ msgstr ""
 #: inc/updater.php:54
 msgid "Updates sind nicht aktiv: In wp-config.php fehlt die Konstante MLAB_BLOCKS_GITHUB_TOKEN."
 msgstr ""
+
+#: inc/front.php:40
+msgid "Fotogalerie"
+msgstr ""
+
+#: inc/front.php:41
+msgid "Galerie schliessen"
+msgstr ""
+
+#: inc/front.php:42
+msgid "Vorheriges Foto"
+msgstr ""
+
+#: inc/front.php:43
+msgid "Nächstes Foto"
+msgstr ""

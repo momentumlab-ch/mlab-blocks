@@ -28,4 +28,5 @@ require_once MLAB_BLOCKS_DIR . 'inc/helpers.php';
 require_once MLAB_BLOCKS_DIR . 'inc/render.php';
 require_once MLAB_BLOCKS_DIR . 'inc/blocks.php';
 require_once MLAB_BLOCKS_DIR . 'inc/schema.php';
+require_once MLAB_BLOCKS_DIR . 'inc/front.php';
 require_once MLAB_BLOCKS_DIR . 'inc/updater.php';
