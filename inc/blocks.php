@@ -24,6 +24,7 @@ function mlab_blocks_dirs(): array {
 
 	/**
 	 * Blöcke anderer Plugins. Anmelden vor «init» Priorität 9.
+	 * Ordner kommen dazu; die eigenen Blöcke lassen sich nicht ersetzen oder entfernen.
 	 *
 	 * Jeder Ordner enthält eine block.json mit «name» (namensraum/block) und
 	 * «editorScript»: «mlab-blocks-editor», dazu die Ausgabe («render»).
@@ -34,7 +35,8 @@ function mlab_blocks_dirs(): array {
 	$dirs = apply_filters( 'mlab_blocks_dirs', $own );
 
 	$found = array();
-	foreach ( is_array( $dirs ) ? $dirs : $own as $dir ) {
+	// Eigene zuerst: bei gleichem Blocknamen gewinnen sie.
+	foreach ( array_merge( $own, is_array( $dirs ) ? $dirs : array() ) as $dir ) {
 		$meta = mlab_blocks_meta( $dir );
 		if ( $meta && ! isset( $found[ $meta['name'] ] ) ) {
 			$found[ $meta['name'] ] = rtrim( $dir, '/\\' );

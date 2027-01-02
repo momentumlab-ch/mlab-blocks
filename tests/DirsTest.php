@@ -95,6 +95,20 @@ final class DirsTest extends TestCase {
 		$this->assertSame( array_merge( $this->own(), array( $dir ) ), mlab_blocks_dirs() );
 	}
 
+	public function test_prepended_copy_does_not_replace_own_block(): void {
+		$copy = $this->folder( 'kopie', '{"name":"mlab-blocks/faq"}' );
+		add_filter( 'mlab_blocks_dirs', static fn( array $dirs ): array => array_merge( array( $copy ), $dirs ) );
+
+		$this->assertSame( $this->own(), mlab_blocks_dirs() );
+	}
+
+	public function test_filter_cannot_remove_own_blocks(): void {
+		$dir = $this->folder( 'zeiten', '{"name":"mlab-betrieb/zeiten"}' );
+		add_filter( 'mlab_blocks_dirs', static fn(): array => array( $dir ) );
+
+		$this->assertSame( array_merge( $this->own(), array( $dir ) ), mlab_blocks_dirs() );
+	}
+
 	public function test_editor_config_knows_added_blocks(): void {
 		$this->add(
 			$this->folder( 'zeiten', '{"name":"mlab-betrieb/zeiten","title":"Zeiten"}' ),
