@@ -353,6 +353,14 @@ function wp_enqueue_script( $handle, ...$args ) {
 	$GLOBALS['mlab_blocks_test_assets']['script'][ $handle ] = $args;
 }
 
+function wp_add_inline_script( $handle, $data, $position = 'after' ) {
+	$GLOBALS['mlab_blocks_test_assets']['inline'][ $handle ] = $data;
+}
+
+function wp_json_encode( $data ) {
+	return json_encode( $data );
+}
+
 function wp_localize_script( $handle, $name, $data ) {
 	$GLOBALS['mlab_blocks_test_assets']['l10n'][ $name ] = $data;
 	// Jeder Aufruf gibt die Texte in WordPress ein weiteres Mal aus.

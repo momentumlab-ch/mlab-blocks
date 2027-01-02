@@ -106,4 +106,13 @@ $mlab_pattern = wp_insert_post(
 );
 $mlab_page( 'e2e-muster', '<!-- wp:block {"ref":' . $mlab_pattern . '} /-->' );
 
+// Blöcke aus dem Testtheme, ohne Felder, neben einem eigenen mit Feldern.
+$mlab_page(
+	'e2e-fremd',
+	'<!-- wp:mlab-e2e/zeiten /-->'
+	. '<!-- wp:mlab-e2e/hinweis /-->'
+	. '<!-- wp:mlab-e2e/rahmen --><!-- wp:paragraph --><p>Im Rahmen.</p><!-- /wp:paragraph --><!-- /wp:mlab-e2e/rahmen -->'
+	. $mlab_block( 'fakten', array() )
+);
+
 echo "Testdaten bereit.\n";

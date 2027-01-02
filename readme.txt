@@ -27,6 +27,7 @@ Filter:
 * `mlab_blocks_background_presets`: Bilder aus dem Design.
 * `mlab_blocks_offers`: Angebote für die Vorauswahl.
 * `mlab_blocks_request_url`: Adresse der Anfrage-Seite.
+* `mlab_blocks_dirs`: Block-Ordner anderer Plugins (absolute Pfade mit `block.json`, `editorScript` «mlab-blocks-editor»).
 
 == Installation ==
 

@@ -10,3 +10,14 @@ add_action(
 		add_theme_support( 'mlab-blocks' );
 	}
 );
+
+// Blöcke wie von einem anderen Plugin.
+add_filter(
+	'mlab_blocks_dirs',
+	static function ( array $dirs ): array {
+		foreach ( array( 'zeiten', 'hinweis', 'rahmen' ) as $name ) {
+			$dirs[] = get_theme_file_path( 'blocks/' . $name );
+		}
+		return $dirs;
+	}
+);
