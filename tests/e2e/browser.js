@@ -32,7 +32,7 @@ async function ownBrowser( { channel }, use ) {
 	const profile = fs.mkdtempSync( path.join( os.tmpdir(), 'mlab-e2e-' ) );
 	const child = spawn(
 		program,
-		[ '--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + profile, '--no-first-run', '--no-default-browser-check', 'about:blank' ],
+		[ '--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + profile, '--no-first-run', '--no-default-browser-check', ...( ownBrowser.args || [] ), 'about:blank' ],
 		{ stdio: 'ignore' }
 	);
 	const ended = new Promise( ( resolve ) => child.once( 'exit', resolve ).once( 'error', resolve ) );
@@ -66,6 +66,7 @@ async function ownBrowser( { channel }, use ) {
 }
 
 module.exports = {
+	ownBrowser,
 	test: 'win32' === process.platform ? test.extend( { browser: [ ownBrowser, { scope: 'worker' } ] } ) : test,
 	expect,
 };
