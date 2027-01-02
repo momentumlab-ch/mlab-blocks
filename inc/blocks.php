@@ -21,6 +21,10 @@ add_action( 'enqueue_block_editor_assets', 'mlab_blocks_editor_config' );
 function mlab_blocks_dirs(): array {
 	$own = glob( MLAB_BLOCKS_DIR . 'blocks/*', GLOB_ONLYDIR );
 	$own = is_array( $own ) ? $own : array();
+	// Das Startbild gibt es nur in der neutralen Darstellung.
+	if ( ! mlab_blocks_is_neutral() ) {
+		$own = array_values( array_filter( $own, static fn( string $dir ): bool => 'startbild' !== basename( $dir ) ) );
+	}
 
 	/**
 	 * Blöcke anderer Plugins. Anmelden vor «init» Priorität 9.

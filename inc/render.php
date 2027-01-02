@@ -513,3 +513,34 @@ function mlab_blocks_render_bewertungen( array $a ): string {
 
 	return $head . $html . '</div>';
 }
+
+/**
+ * Startbild: grosses Bild mit Titel, Text und Knopf. Nur in der neutralen Darstellung.
+ *
+ * @param array<string, mixed> $a Attribute.
+ */
+function mlab_blocks_render_startbild( array $a ): string {
+	// Nur einfache Werte: falsche Typen im Bildfeld sollen keine PHP-Meldungen geben.
+	$image = isset( $a['image'] ) && is_array( $a['image'] ) ? array_filter( $a['image'], 'is_scalar' ) : array();
+	// Das Bild ist Inhalt: es behält seinen Alternativtext.
+	$img = mlab_blocks_image_tag(
+		$image,
+		'full',
+		array(
+			'fetchpriority' => 'high',
+			'sizes'         => '100vw',
+		)
+	);
+
+	$title = mlab_blocks_str( $a, 'title' );
+	if ( '' === $title ) {
+		$title = wp_strip_all_tags( get_the_title() );
+	}
+	$text = mlab_blocks_str( $a, 'text' );
+
+	return '<section class="startbild' . ( '' === $img ? ' ohne-bild' : '' ) . '">' . $img
+		. '<div class="startbild-text"><h1>' . esc_html( $title ) . '</h1>'
+		. ( '' !== $text ? '<p>' . mlab_blocks_inline( $text ) . '</p>' : '' )
+		. mlab_blocks_button( mlab_blocks_str( $a, 'button_text' ), mlab_blocks_button_href( mlab_blocks_str( $a, 'button_link' ), '' ) )
+		. '</div></section>';
+}

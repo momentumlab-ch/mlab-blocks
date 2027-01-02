@@ -14,6 +14,7 @@ Seiten mit Blöcken pflegen. Jeder Block hat Felder für Bild, Titel, Text und K
 
 Die Blöcke stehen im Block-Einfüger unter «MomentumLab»:
 
+* Startbild (nur mit Themes, die «mlab-blocks» unterstützen): grosses Bild mit Titel, Text und Knopf.
 * Seitenkopf: Titel mit farbigem Teil, Einleitung, Stichworte, Knöpfe, Hintergrundbild. Darunter Platz für weitere Blöcke, z. B. ein Formular.
 * Abschnitt: Rahmen (hell, dunkel oder farbig) mit Titel, darin beliebige Blöcke.
 * Text mit Bild, Menükarte, Preisliste, Angebotskarten, Kachelraster, Häufige Fragen, Galerie, Kundenstimme, Kontakt, Anfrage-Band, Auswahl-Chips, Fakten, Passende Links, Knöpfe.

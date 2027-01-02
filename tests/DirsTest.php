@@ -42,8 +42,9 @@ final class DirsTest extends TestCase {
 		add_filter( 'mlab_blocks_dirs', static fn( array $dirs ): array => array_merge( $dirs, $extra ) );
 	}
 
+	/** Alle eigenen Ordner; ohne Theme-Support (wie hier) fehlt nur das Startbild. */
 	private function own(): array {
-		return glob( MLAB_BLOCKS_DIR . 'blocks/*', GLOB_ONLYDIR );
+		return array_values( array_diff( glob( MLAB_BLOCKS_DIR . 'blocks/*', GLOB_ONLYDIR ), array( MLAB_BLOCKS_DIR . 'blocks/startbild' ) ) );
 	}
 
 	public function test_without_filter_only_own_folders(): void {

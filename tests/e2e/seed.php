@@ -115,4 +115,18 @@ $mlab_page(
 	. $mlab_block( 'fakten', array() )
 );
 
+$mlab_page(
+	'e2e-startbild',
+	$mlab_block(
+		'startbild',
+		array(
+			'title'       => 'Willkommen',
+			'text'        => 'Schön, dass du da bist.',
+			'image'       => $mlab_a,
+			'button_text' => 'Los',
+			'button_link' => '/?pagename=e2e-ohne',
+		)
+	)
+);
+
 echo "Testdaten bereit.\n";
