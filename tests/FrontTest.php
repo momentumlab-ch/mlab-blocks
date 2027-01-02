@@ -40,7 +40,7 @@ final class FrontTest extends TestCase {
 			$assets['script']['mlab-blocks-front'][3]
 		);
 		$this->assertSame(
-			array( 'gallery', 'close', 'prev', 'next' ),
+			array( 'gallery', 'close', 'prev', 'next', 'position' ),
 			array_keys( $assets['l10n']['mlabBlocksFront'] )
 		);
 	}

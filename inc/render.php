@@ -305,7 +305,8 @@ function mlab_blocks_render_galerie( array $a ): string {
 		'hoch'  => 'g-tall',
 		'breit' => 'g-wide',
 	);
-	$html    = $strip ? '<ul class="shots" aria-hidden="true">' : '<ul class="gallery">';
+	$neutral = mlab_blocks_is_neutral();
+	$html    = '';
 	foreach ( mlab_blocks_items( $a, 'items' ) as $item ) {
 		// Der Bildstreifen ist Schmuck, seine Bilder bleiben ohne Beschreibung.
 		$alt = '';
@@ -315,18 +316,34 @@ function mlab_blocks_render_galerie( array $a ): string {
 		}
 		[ $bg_class, $style, $img ] = mlab_blocks_visual( $item['image'] ?? null, (string) ( $item['preset'] ?? '' ), 'large', array( 'alt' => $alt ) );
 
+		// Neutral: ohne Foto und ohne Design-Bild gibt es nichts zu zeigen.
+		if ( $neutral && '' === $img . $bg_class ) {
+			continue;
+		}
+
 		$style_attr = '' !== $style ? ' style="' . esc_attr( $style ) . '"' : '';
 		if ( $strip ) {
 			$html .= '<li' . ( '' !== $bg_class ? ' class="' . esc_attr( $bg_class ) . '"' : '' ) . $style_attr . '>' . $img . '</li>';
 			continue;
 		}
 		$size  = $formats[ (string) ( $item['format'] ?? '' ) ] ?? '';
-		$html .= '<li' . ( '' !== $size ? ' class="' . $size . '"' : '' ) . '><button type="button" class="g-item' . ( '' !== $bg_class ? ' ' . esc_attr( $bg_class ) : '' ) . '"' . $style_attr
+		$li    = '<li' . ( '' !== $size ? ' class="' . $size . '"' : '' ) . '>';
+		$class = 'g-item' . ( '' !== $bg_class ? ' ' . esc_attr( $bg_class ) : '' );
+		// Neutral: nur mit Design-Bild lässt sich nichts vergrössern, darum kein Knopf.
+		if ( $neutral && '' === $img ) {
+			$html .= $li . '<div class="' . $class . '"></div></li>';
+			continue;
+		}
+		$html .= $li . '<button type="button" class="' . $class . '"' . $style_attr
 			/* translators: %s: Bildbeschreibung */
 			. ' aria-label="' . esc_attr( sprintf( __( 'Foto vergrössern: %s', 'mlab-blocks' ), $alt ) ) . '">' . $img . '</button></li>';
 	}
 
-	return $html . '</ul>';
+	if ( $neutral && '' === $html ) {
+		return '';
+	}
+
+	return ( $strip ? '<ul class="shots" aria-hidden="true">' : '<ul class="gallery">' ) . $html . '</ul>';
 }
 
 /**

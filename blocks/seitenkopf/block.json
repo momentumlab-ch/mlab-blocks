@@ -169,12 +169,12 @@
 			},
 			{
 				"key": "dark",
-				"label": "Dunkler Kopf ohne Equalizer (z. B. mit Formular)",
+				"label": "Dunkler Kopf (z. B. mit Formular)",
 				"type": "toggle"
 			},
 			{
 				"key": "season",
-				"label": "Umschalter Winter/Sommer zeigen (Partys)",
+				"label": "Umschalter Winter/Sommer zeigen",
 				"type": "toggle"
 			},
 			{

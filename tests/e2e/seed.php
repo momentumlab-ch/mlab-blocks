@@ -58,6 +58,8 @@ $mlab_a = $mlab_image( 'e2e-a', 'Erstes Bild', 20 );
 $mlab_b = $mlab_image( 'e2e-b', 'Zweites Bild', 90 );
 $mlab_c = $mlab_image( 'e2e-c', 'Drittes Bild', 160 );
 $mlab_d = $mlab_image( 'e2e-d', 'Einzelbild', 230 );
+$mlab_e = $mlab_image( 'e2e-e', '', 60 );
+$mlab_f = $mlab_image( 'e2e-f', '', 130 );
 
 $mlab_page(
 	'e2e-galerie',
@@ -73,6 +75,7 @@ $mlab_page(
 		)
 	)
 	. $mlab_block( 'galerie', array( 'items' => array( array( 'image' => $mlab_d ) ) ) )
+	. $mlab_block( 'galerie', array( 'items' => array( array( 'image' => $mlab_e ), array( 'image' => $mlab_f ) ) ) )
 );
 
 $mlab_page(

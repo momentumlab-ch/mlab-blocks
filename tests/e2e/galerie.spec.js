@@ -105,6 +105,32 @@ test.describe( 'Galerie', () => {
 		await page.locator( '.g-item.bg-party' ).dispatchEvent( 'click' );
 		await expect( dialog( page ) ).toBeHidden();
 	} );
+
+	test( 'Kachel nur mit Design-Bild ist kein Knopf', async ( { page } ) => {
+		const tile = page.locator( '.g-item.bg-party' );
+		await expect( tile ).toHaveCount( 1 );
+		expect( await tile.evaluate( ( node ) => node.tagName ) ).toBe( 'DIV' );
+		await expect( tile ).not.toHaveAttribute( 'aria-label' );
+	} );
+
+	test( 'Der Bildtext meldet das Blättern an Screenreader', async ( { page } ) => {
+		await first( page ).nth( 0 ).click();
+		await expect( caption( page ) ).toHaveAttribute( 'aria-live', 'polite' );
+		await page.keyboard.press( 'ArrowRight' );
+		await expect( caption( page ) ).toHaveText( 'Zweites Bild' );
+		await expect( caption( page ) ).not.toHaveClass( /nur-vorlesen/ );
+	} );
+
+	test( 'Fotos ohne Beschreibung melden ihre Position, ohne sichtbaren Text', async ( { page } ) => {
+		await page.locator( 'ul.gallery' ).nth( 2 ).locator( '.g-item' ).nth( 0 ).click();
+		await expect( caption( page ) ).toHaveText( 'Foto 1 von 2' );
+		await page.keyboard.press( 'ArrowRight' );
+		await expect( caption( page ) ).toHaveText( 'Foto 2 von 2' );
+		await expect( caption( page ) ).toHaveAttribute( 'aria-live', 'polite' );
+
+		const box = await caption( page ).boundingBox();
+		expect( Math.max( box.width, box.height ) ).toBeLessThanOrEqual( 1 );
+	} );
 } );
 
 test( 'Galerie in einer synchronisierten Vorlage öffnet den Dialog', async ( { page } ) => {

@@ -63,8 +63,9 @@
 		}
 		image.setAttribute( 'src', thumb.getAttribute( 'src' ) );
 		image.alt = thumb.alt;
-		caption.textContent = thumb.alt;
-		caption.hidden = ! thumb.alt;
+		// Der Bildtext meldet das Blättern an Screenreader; ohne Beschreibung nur unsichtbar mit der Position.
+		caption.textContent = thumb.alt || texts.position.replace( '%1$s', index + 1 ).replace( '%2$s', items.length );
+		caption.className = thumb.alt ? '' : 'mlab-lightbox__nur-vorlesen';
 	}
 
 	function step( direction ) {
@@ -77,7 +78,7 @@
 		dialog = element( 'dialog', document.body, { class: 'mlab-lightbox', 'aria-label': texts.gallery } );
 		var figure = element( 'figure', dialog );
 		image = element( 'img', figure, { alt: '' } );
-		caption = element( 'figcaption', figure );
+		caption = element( 'figcaption', figure, { 'aria-live': 'polite' } );
 
 		var buttons = element( 'div', dialog, { class: 'mlab-lightbox__knoepfe' } );
 		prev = button( buttons, texts.prev, '‹', function () {

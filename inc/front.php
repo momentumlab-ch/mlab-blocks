@@ -62,10 +62,12 @@ function mlab_blocks_load_front(): void {
 		'mlab-blocks-front',
 		'mlabBlocksFront',
 		array(
-			'gallery' => __( 'Fotogalerie', 'mlab-blocks' ),
-			'close'   => __( 'Galerie schliessen', 'mlab-blocks' ),
-			'prev'    => __( 'Vorheriges Foto', 'mlab-blocks' ),
-			'next'    => __( 'Nächstes Foto', 'mlab-blocks' ),
+			'gallery'  => __( 'Fotogalerie', 'mlab-blocks' ),
+			'close'    => __( 'Galerie schliessen', 'mlab-blocks' ),
+			'prev'     => __( 'Vorheriges Foto', 'mlab-blocks' ),
+			'next'     => __( 'Nächstes Foto', 'mlab-blocks' ),
+			/* translators: 1: Nummer des Fotos, 2: Anzahl Fotos */
+			'position' => __( 'Foto %1$s von %2$s', 'mlab-blocks' ),
 		)
 	);
 }

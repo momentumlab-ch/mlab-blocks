@@ -162,6 +162,70 @@ final class ImageTest extends TestCase {
 		$this->assertStringNotContainsString( 'background-image', $html );
 	}
 
+	public function test_neutral_gallery_skips_entries_without_photo(): void {
+		foreach ( array( 'galerie', 'streifen' ) as $style ) {
+			$html = mlab_blocks_render_galerie(
+				array(
+					'style' => $style,
+					'items' => array(
+						array( 'alt' => 'Nur Text' ),
+						array( 'image' => $this->stored_image() ),
+						array(
+							'image'  => array(
+								'id'  => 999,
+								'url' => 'javascript:alert(1)',
+							),
+							'format' => 'hoch',
+						),
+					),
+				)
+			);
+
+			$this->assertSame( 1, substr_count( $html, '<li' ), $style );
+			$this->assertSame( 1, substr_count( $html, '<img' ), $style );
+		}
+	}
+
+	public function test_neutral_gallery_preset_tile_is_not_a_button(): void {
+		$html = mlab_blocks_render_galerie(
+			array(
+				'items' => array(
+					array(
+						'preset' => 'bg-zelt',
+						'alt'    => 'Zelt',
+						'format' => 'hoch',
+					),
+				),
+			)
+		);
+
+		$this->assertSame( '<ul class="gallery"><li class="g-tall"><div class="g-item bg-zelt"></div></li></ul>', $html );
+	}
+
+	public function test_neutral_gallery_with_nothing_left_prints_nothing(): void {
+		foreach ( array( 'galerie', 'streifen' ) as $style ) {
+			foreach ( array( array(), array( array( 'alt' => 'Nur Text' ) ) ) as $items ) {
+				$html = mlab_blocks_render_galerie(
+					array(
+						'style' => $style,
+						'items' => $items,
+					)
+				);
+
+				$this->assertSame( '', $html, $style );
+			}
+		}
+	}
+
+	public function test_field_labels_name_no_theme_details(): void {
+		foreach ( glob( MLAB_BLOCKS_DIR . 'blocks/*/block.json' ) as $file ) {
+			$meta = json_decode( (string) file_get_contents( $file ), true );
+			foreach ( $meta['mlab']['fields'] ?? array() as $field ) {
+				$this->assertDoesNotMatchRegularExpression( '/Equalizer|Partys/', $field['label'] ?? '', $file );
+			}
+		}
+	}
+
 	public function test_neutral_blocks_without_image_print_no_image(): void {
 		$items = array( array( 'preset' => 'bg-zelt' ) );
 		$html  = mlab_blocks_render_seitenkopf( array( 'title' => 'A' ), '' )
