@@ -92,6 +92,14 @@ final class FrontTest extends TestCase {
 		}
 	}
 
+	// Andere Plugins blenden einen Block mit null aus, auch ohne Theme-Support.
+	public function test_block_hidden_by_another_filter_stays_hidden(): void {
+		foreach ( array( false, true ) as $support ) {
+			mlab_blocks_test_set_support( $support );
+			$this->assertNull( mlab_blocks_front_on_render( null ) );
+		}
+	}
+
 	public function test_nothing_is_enqueued_on_archives(): void {
 		mlab_blocks_test_set_env(
 			array(

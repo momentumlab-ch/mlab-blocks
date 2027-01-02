@@ -28,9 +28,12 @@ function mlab_blocks_enqueue_front(): void {
  * Auffangweg beim Rendern: synchronisierte Vorlagen, Template-Teile, Widgets und Archive.
  * Die Vorschau im Editor (Admin, REST) braucht nichts davon.
  *
- * @param string $html Ausgabe des Blocks, bleibt unverändert.
+ * Ohne Typen: Ein anderer Filter kann vorher null liefern, um den Block auszublenden.
+ *
+ * @param string|null $html Ausgabe des Blocks, bleibt unverändert.
+ * @return mixed
  */
-function mlab_blocks_front_on_render( string $html ): string {
+function mlab_blocks_front_on_render( $html ) {
 	if ( ! is_admin() && ! wp_is_serving_rest_request() ) {
 		mlab_blocks_load_front();
 	}

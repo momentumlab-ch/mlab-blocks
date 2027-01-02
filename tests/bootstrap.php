@@ -202,6 +202,11 @@ function wpautop( $text ) {
 	return $html;
 }
 
+// Nur für den Readme-Leser der Update-Bibliothek; unsere readme.txt hat keine offenen Tags.
+function balanceTags( $text ) {
+	return $text;
+}
+
 function wp_strip_all_tags( $text ) {
 	$text = (string) preg_replace( '@<(script|style)[^>]*?>.*?</\1>@si', '', (string) $text );
 	return trim( strip_tags( $text ) );
