@@ -14,3 +14,13 @@ package-lock.json
 wp-config.php
 *.log
 *.map
+./vendor
+phpunit.xml.dist
+.phpunit.result.cache
+.gitattributes
+.momentumlab
+.wp-env.json
+.wp-env.override.json
+playwright.config.js
+test-results
+playwright-report

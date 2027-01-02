@@ -102,7 +102,7 @@
 				"key": "highlight",
 				"label": "Titel, farbiger Teil",
 				"type": "text",
-				"help": "Steht am Ende des Titels in Orange, z. B. «Grindelwald»."
+				"help": "Steht am Ende des Titels in der Akzentfarbe, z. B. «Grindelwald»."
 			},
 			{
 				"key": "lead",
@@ -169,12 +169,12 @@
 			},
 			{
 				"key": "dark",
-				"label": "Dunkler Kopf ohne Equalizer (z. B. mit Formular)",
+				"label": "Dunkler Kopf (z. B. mit Formular)",
 				"type": "toggle"
 			},
 			{
 				"key": "season",
-				"label": "Umschalter Winter/Sommer zeigen (Partys)",
+				"label": "Umschalter Winter/Sommer zeigen",
 				"type": "toggle"
 			},
 			{

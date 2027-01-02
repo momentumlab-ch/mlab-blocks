@@ -1,29 +1,327 @@
-# Copyright (C) 2026 Momentum Lab
+# Copyright (C) 2027 MomentumLab
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MomentumLab Blocks 1.0.0\n"
+"Project-Id-Version: MomentumLab Blocks 1.3.0\n"
+"Report-Msgid-Bugs-To: https://github.com/momentumlab-ch/mlab-blocks/issues\n"
+"Last-Translator: MomentumLab\n"
+"Language-Team: MomentumLab\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2027-01-02T13:46:05+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: mlab-blocks\n"
 
-#: inc/blocks.php:83
+#. Plugin Name of the plugin
+#: mlab-blocks.php
+msgid "MomentumLab Blocks"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: mlab-blocks.php
+msgid "https://github.com/momentumlab-ch/mlab-blocks"
+msgstr ""
+
+#. Description of the plugin
+#: mlab-blocks.php
+msgid "Seiten mit Blöcken pflegen: Seitenkopf, Abschnitte, Preisliste, Galerie, Fragen und mehr. Felder für Bild, Titel, Text und Knopf, das Aussehen kommt aus dem Theme."
+msgstr ""
+
+#. Author of the plugin
+#: mlab-blocks.php
+#: inc/blocks.php:133
 msgid "MomentumLab"
+msgstr ""
+
+#. Author URI of the plugin
+#: mlab-blocks.php
+msgid "https://momentumlab.ch"
+msgstr ""
+
+#: inc/front.php:65
+msgid "Fotogalerie"
+msgstr ""
+
+#: inc/front.php:66
+msgid "Galerie schliessen"
+msgstr ""
+
+#: inc/front.php:67
+msgid "Vorheriges Foto"
+msgstr ""
+
+#: inc/front.php:68
+msgid "Nächstes Foto"
+msgstr ""
+
+#. translators: 1: Nummer des Fotos, 2: Anzahl Fotos
+#: inc/front.php:70
+#, php-format
+msgid "Foto %1$s von %2$s"
 msgstr ""
 
 #: inc/render.php:32
 msgid "Start"
 msgstr ""
 
-#: inc/render.php:86
+#: inc/render.php:96
 msgid "Saison wählen"
 msgstr ""
 
-#: inc/render.php:307
+#. translators: %s: Bildbeschreibung
+#: inc/render.php:339
+#, php-format
 msgid "Foto vergrössern: %s"
+msgstr ""
+
+#. translators: %s: Bewertung, z. B. 4,8
+#: inc/render.php:485
+#, php-format
+msgid "%s von 5 Sternen"
+msgstr ""
+
+#: inc/render.php:510
+msgid "Noch keine Google-Bewertungen. Sie erscheinen, sobald das Google-Unternehmensprofil in MomentumLab Insights verbunden ist. Besucher sehen bis dahin nichts."
+msgstr ""
+
+#. translators: 1: Durchschnitt, 2: Anzahl Bewertungen
+#: inc/render.php:518
+#, php-format
+msgid "%1$s von 5 aus %2$s Google-Bewertungen"
+msgstr ""
+
+#: inc/render.php:528
+msgid "Alle Bewertungen auf Google"
 msgstr ""
 
 #: inc/updater.php:54
 msgid "Updates sind nicht aktiv: In wp-config.php fehlt die Konstante MLAB_BLOCKS_GITHUB_TOKEN."
+msgstr ""
+
+#: assets/js/editor.js:16
+msgid "— kein —"
+msgstr ""
+
+#: assets/js/editor.js:21
+msgid "— ohne Vorauswahl —"
+msgstr ""
+
+#: assets/js/editor.js:40
+msgid "Nach oben"
+msgstr ""
+
+#: assets/js/editor.js:43
+msgid "Nach unten"
+msgstr ""
+
+#: assets/js/editor.js:69
+msgid "Bild ändern"
+msgstr ""
+
+#: assets/js/editor.js:69
+msgid "Bild wählen"
+msgstr ""
+
+#: assets/js/editor.js:72
+#: assets/js/editor.js:91
+msgid "Entfernen"
+msgstr ""
+
+#: assets/js/editor.js:96
+#: assets/js/editor.js:133
+msgid "Hinzufügen"
+msgstr ""
+
+#: assets/js/editor.js:113
+msgid "Neuer Eintrag"
+msgstr ""
+
+#: assets/js/editor.js:122
+msgid "Eintrag entfernen"
+msgstr ""
+
+#: assets/js/editor.js:177
+msgid "Zum Ansehen ausserhalb des Blocks klicken."
+msgstr ""
+
+#: blocks/abschnitt/block.json
+msgctxt "block title"
+msgid "Abschnitt"
+msgstr ""
+
+#: blocks/abschnitt/block.json
+msgctxt "block description"
+msgid "Rahmen für Inhalte: hell, dunkel oder farbig, mit optionalem Titel."
+msgstr ""
+
+#: blocks/anfrage-band/block.json
+msgctxt "block title"
+msgid "Anfrage-Band"
+msgstr ""
+
+#: blocks/anfrage-band/block.json
+msgctxt "block description"
+msgid "Farbiges Band mit Titel, Text, Anfrage-Knopf und Schritten oder Links."
+msgstr ""
+
+#: blocks/angebotskarten/block.json
+msgctxt "block title"
+msgid "Angebotskarten"
+msgstr ""
+
+#: blocks/angebotskarten/block.json
+msgctxt "block description"
+msgid "Karten mit Bild, Text, Preisen und Knopf (wie bei Erlebnisse)."
+msgstr ""
+
+#: blocks/auswahl/block.json
+msgctxt "block title"
+msgid "Auswahl-Chips"
+msgstr ""
+
+#: blocks/auswahl/block.json
+msgctxt "block description"
+msgid "Anlässe zum Antippen. Die Auswahl landet im Anfrageformular."
+msgstr ""
+
+#: blocks/bewertungen/block.json
+msgctxt "block title"
+msgid "Google-Bewertungen"
+msgstr ""
+
+#: blocks/bewertungen/block.json
+msgctxt "block description"
+msgid "Die neuesten Google-Bewertungen mit Sternen. Braucht das verbundene Google-Unternehmensprofil (MomentumLab Insights)."
+msgstr ""
+
+#: blocks/fakten/block.json
+msgctxt "block title"
+msgid "Fakten"
+msgstr ""
+
+#: blocks/fakten/block.json
+msgctxt "block description"
+msgid "Kurze Fakten als Kästchen, z. B. Preis, Dauer, Personen."
+msgstr ""
+
+#: blocks/faq/block.json
+msgctxt "block title"
+msgid "Häufige Fragen"
+msgstr ""
+
+#: blocks/faq/block.json
+msgctxt "block description"
+msgid "Fragen und Antworten zum Aufklappen."
+msgstr ""
+
+#: blocks/galerie/block.json
+msgctxt "block title"
+msgid "Galerie"
+msgstr ""
+
+#: blocks/galerie/block.json
+msgctxt "block description"
+msgid "Fotos, die sich gross ansehen lassen."
+msgstr ""
+
+#: blocks/kacheln/block.json
+msgctxt "block title"
+msgid "Kachelraster"
+msgstr ""
+
+#: blocks/kacheln/block.json
+msgctxt "block description"
+msgid "Verlinkte Kacheln wie auf der Startseite."
+msgstr ""
+
+#: blocks/knoepfe/block.json
+msgctxt "block title"
+msgid "Knöpfe"
+msgstr ""
+
+#: blocks/knoepfe/block.json
+msgctxt "block description"
+msgid "Ein oder zwei Knöpfe nebeneinander."
+msgstr ""
+
+#: blocks/kontakt/block.json
+msgctxt "block title"
+msgid "Kontakt"
+msgstr ""
+
+#: blocks/kontakt/block.json
+msgctxt "block description"
+msgid "Kontaktangaben als Karten."
+msgstr ""
+
+#: blocks/links/block.json
+msgctxt "block title"
+msgid "Passende Links"
+msgstr ""
+
+#: blocks/links/block.json
+msgctxt "block description"
+msgid "Links zu verwandten Seiten."
+msgstr ""
+
+#: blocks/menuekarte/block.json
+msgctxt "block title"
+msgid "Menükarte"
+msgstr ""
+
+#: blocks/menuekarte/block.json
+msgctxt "block description"
+msgid "Liste mit Gerichten oder Aufgaben, mit Zwischentiteln."
+msgstr ""
+
+#: blocks/preisliste/block.json
+msgctxt "block title"
+msgid "Preisliste"
+msgstr ""
+
+#: blocks/preisliste/block.json
+msgctxt "block description"
+msgid "Mietliste mit Preisen. Besucher wählen Artikel mit + für die Anfrage."
+msgstr ""
+
+#: blocks/seitenkopf/block.json
+msgctxt "block title"
+msgid "Seitenkopf"
+msgstr ""
+
+#: blocks/seitenkopf/block.json
+msgctxt "block description"
+msgid "Kopf der Seite mit Titel, Einleitung, Stichworten und Knopf."
+msgstr ""
+
+#: blocks/startbild/block.json
+msgctxt "block title"
+msgid "Startbild"
+msgstr ""
+
+#: blocks/startbild/block.json
+msgctxt "block description"
+msgid "Grosses Bild mit Titel, Text und Knopf für den Anfang der Seite."
+msgstr ""
+
+#: blocks/text-bild/block.json
+msgctxt "block title"
+msgid "Text mit Bild"
+msgstr ""
+
+#: blocks/text-bild/block.json
+msgctxt "block description"
+msgid "Überschrift, Text, Stichpunkte und ein Bild."
+msgstr ""
+
+#: blocks/zitat/block.json
+msgctxt "block title"
+msgid "Kundenstimme"
+msgstr ""
+
+#: blocks/zitat/block.json
+msgctxt "block description"
+msgid "Zitat einer Kundin oder eines Kunden."
 msgstr ""

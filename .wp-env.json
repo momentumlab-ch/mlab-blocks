@@ -1,0 +1,12 @@
+{
+	"core": null,
+	"port": 8820,
+	"testsPort": 8821,
+	"plugins": [ "." ],
+	"themes": [ "./tests/e2e/theme" ],
+	"config": {
+		"WP_DEBUG": true,
+		"WP_DEBUG_DISPLAY": true,
+		"WP_DEBUG_LOG": true
+	}
+}

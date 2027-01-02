@@ -80,6 +80,8 @@
 
 .mlab-b-preview {
 	pointer-events: none;
+	/* Auch ohne sichtbare Ausgabe bleibt der Block anklickbar. */
+	min-height: 24px;
 }
 
 .mlab-b-bar {

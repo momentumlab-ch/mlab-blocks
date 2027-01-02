@@ -48,21 +48,31 @@ function mlab_blocks_crumbs( string $current ): string {
  * @param string               $content Innere Blöcke.
  */
 function mlab_blocks_render_seitenkopf( array $a, string $content ): string {
-	$dark                 = ! empty( $a['dark'] );
-	[ $bg_class, $style ] = mlab_blocks_background( $a['image'] ?? null, mlab_blocks_str( $a, 'preset' ) );
+	$dark = ! empty( $a['dark'] );
+
+	[ $bg_class, $style, $img ] = mlab_blocks_visual(
+		$a['image'] ?? null,
+		mlab_blocks_str( $a, 'preset' ),
+		'full',
+		array(
+			'alt'           => '',
+			'fetchpriority' => 'high',
+			'sizes'         => '100vw',
+		)
+	);
 	if ( ! empty( $a['subtle'] ) ) {
 		$style .= ( '' !== $style ? ';' : '' ) . 'opacity:.4';
 	}
 
 	$html = '<section class="sub' . ( $dark ? ' dark' : '' ) . '"' . ( $dark ? ' style="padding-bottom:clamp(3rem,8vw,5rem)"' : '' ) . '>';
-	if ( '' !== $bg_class || '' !== $style ) {
-		$html .= '<span class="art' . ( '' !== $bg_class ? ' ' . esc_attr( $bg_class ) : '' ) . '" aria-hidden="true"' . ( '' !== $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . '></span>';
+	if ( '' !== $bg_class . $style . $img ) {
+		$html .= '<span class="art' . ( '' !== $bg_class ? ' ' . esc_attr( $bg_class ) : '' ) . '" aria-hidden="true"' . ( '' !== $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . '>' . $img . '</span>';
 	}
 	$html .= '<div class="wrap">' . mlab_blocks_crumbs( mlab_blocks_str( $a, 'crumb' ) );
 
 	$badge = mlab_blocks_str( $a, 'badge' );
 	if ( '' !== $badge ) {
-		$html .= '<span class="new" style="background:var(--aperol);color:var(--tinte)">' . esc_html( $badge ) . '</span>';
+		$html .= '<span class="new" style="background:var(--mlab-akzent,var(--aperol));color:var(--mlab-akzent-text,var(--tinte))">' . esc_html( $badge ) . '</span>';
 	}
 
 	$title     = mlab_blocks_str( $a, 'title' );
@@ -95,7 +105,8 @@ function mlab_blocks_render_seitenkopf( array $a, string $content ): string {
 	}
 
 	$html .= trim( $content ) . '</div>';
-	$html .= $dark ? '' : '<div class="mini-eq" aria-hidden="true"></div>';
+	// Der Equalizer gehört zum bisherigen Theme, neutral fällt er weg.
+	$html .= $dark || mlab_blocks_is_neutral() ? '' : '<div class="mini-eq" aria-hidden="true"></div>';
 
 	return $html . '</section>';
 }
@@ -149,9 +160,12 @@ function mlab_blocks_render_text_bild( array $a ): string {
 
 	$html .= mlab_blocks_paragraphs( mlab_blocks_str( $a, 'text' ) );
 
-	[ $bg_class, $style ] = mlab_blocks_background( $a['image'] ?? null, mlab_blocks_str( $a, 'preset' ) );
-	if ( '' !== $bg_class || '' !== $style ) {
-		$alt   = '' !== mlab_blocks_str( $a, 'alt' ) ? mlab_blocks_str( $a, 'alt' ) : mlab_blocks_image_alt( $a['image'] ?? null );
+	$alt = '' !== mlab_blocks_str( $a, 'alt' ) ? mlab_blocks_str( $a, 'alt' ) : mlab_blocks_image_alt( $a['image'] ?? null );
+
+	[ $bg_class, $style, $img ] = mlab_blocks_visual( $a['image'] ?? null, mlab_blocks_str( $a, 'preset' ), 'large', array( 'alt' => $alt ) );
+	if ( '' !== $img ) {
+		$html .= '<figure class="photo">' . $img . '</figure>';
+	} elseif ( '' !== $bg_class || '' !== $style ) {
 		$html .= '<figure class="photo' . ( '' !== $bg_class ? ' ' . esc_attr( $bg_class ) : '' ) . '" role="img" aria-label="' . esc_attr( $alt ) . '"' . ( '' !== $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . '></figure>';
 	}
 
@@ -226,7 +240,7 @@ function mlab_blocks_render_angebotskarten( array $a ): string {
 		if ( '' !== $more ) {
 			$buttons = '<div class="cta-row" style="margin-top:.5rem">'
 				. mlab_blocks_button( $more, (string) ( $item['more_link'] ?? '' ) )
-				. mlab_blocks_button( trim( (string) ( $item['button_text'] ?? '' ) ), $request, 'btn btn-ghost', 'color:var(--tinte)' )
+				. mlab_blocks_button( trim( (string) ( $item['button_text'] ?? '' ) ), $request, 'btn btn-ghost', 'color:var(--mlab-text,var(--tinte))' )
 				. '</div>';
 		} else {
 			$buttons = mlab_blocks_button( trim( (string) ( $item['button_text'] ?? '' ) ), $request, 'btn btn-go', 'justify-self:start;margin-top:.5rem' );
@@ -291,23 +305,45 @@ function mlab_blocks_render_galerie( array $a ): string {
 		'hoch'  => 'g-tall',
 		'breit' => 'g-wide',
 	);
-	$html    = $strip ? '<ul class="shots" aria-hidden="true">' : '<ul class="gallery">';
+	$neutral = mlab_blocks_is_neutral();
+	$html    = '';
 	foreach ( mlab_blocks_items( $a, 'items' ) as $item ) {
-		[ $bg_class, $style ] = mlab_blocks_background( $item['image'] ?? null, (string) ( $item['preset'] ?? '' ) );
-		$style_attr           = '' !== $style ? ' style="' . esc_attr( $style ) . '"' : '';
-		if ( $strip ) {
-			$html .= '<li' . ( '' !== $bg_class ? ' class="' . esc_attr( $bg_class ) . '"' : '' ) . $style_attr . '></li>';
+		// Der Bildstreifen ist Schmuck, seine Bilder bleiben ohne Beschreibung.
+		$alt = '';
+		if ( ! $strip ) {
+			$alt = trim( (string) ( $item['alt'] ?? '' ) );
+			$alt = '' !== $alt ? $alt : mlab_blocks_image_alt( $item['image'] ?? null );
+		}
+		[ $bg_class, $style, $img ] = mlab_blocks_visual( $item['image'] ?? null, (string) ( $item['preset'] ?? '' ), 'large', array( 'alt' => $alt ) );
+
+		// Neutral: ohne Foto und ohne Design-Bild gibt es nichts zu zeigen.
+		if ( $neutral && '' === $img . $bg_class ) {
 			continue;
 		}
-		$alt   = trim( (string) ( $item['alt'] ?? '' ) );
-		$alt   = '' !== $alt ? $alt : mlab_blocks_image_alt( $item['image'] ?? null );
+
+		$style_attr = '' !== $style ? ' style="' . esc_attr( $style ) . '"' : '';
+		if ( $strip ) {
+			$html .= '<li' . ( '' !== $bg_class ? ' class="' . esc_attr( $bg_class ) . '"' : '' ) . $style_attr . '>' . $img . '</li>';
+			continue;
+		}
 		$size  = $formats[ (string) ( $item['format'] ?? '' ) ] ?? '';
-		$html .= '<li' . ( '' !== $size ? ' class="' . $size . '"' : '' ) . '><button type="button" class="g-item' . ( '' !== $bg_class ? ' ' . esc_attr( $bg_class ) : '' ) . '"' . $style_attr
+		$li    = '<li' . ( '' !== $size ? ' class="' . $size . '"' : '' ) . '>';
+		$class = 'g-item' . ( '' !== $bg_class ? ' ' . esc_attr( $bg_class ) : '' );
+		// Neutral: nur mit Design-Bild lässt sich nichts vergrössern, darum kein Knopf.
+		if ( $neutral && '' === $img ) {
+			$html .= $li . '<div class="' . $class . '"></div></li>';
+			continue;
+		}
+		$html .= $li . '<button type="button" class="' . $class . '"' . $style_attr
 			/* translators: %s: Bildbeschreibung */
-			. ' aria-label="' . esc_attr( sprintf( __( 'Foto vergrössern: %s', 'mlab-blocks' ), $alt ) ) . '"></button></li>';
+			. ' aria-label="' . esc_attr( sprintf( __( 'Foto vergrössern: %s', 'mlab-blocks' ), $alt ) ) . '">' . $img . '</button></li>';
 	}
 
-	return $html . '</ul>';
+	if ( $neutral && '' === $html ) {
+		return '';
+	}
+
+	return ( $strip ? '<ul class="shots" aria-hidden="true">' : '<ul class="gallery">' ) . $html . '</ul>';
 }
 
 /**
@@ -493,4 +529,35 @@ function mlab_blocks_render_bewertungen( array $a ): string {
 	}
 
 	return $head . $html . '</div>';
+}
+
+/**
+ * Startbild: grosses Bild mit Titel, Text und Knopf. Nur in der neutralen Darstellung.
+ *
+ * @param array<string, mixed> $a Attribute.
+ */
+function mlab_blocks_render_startbild( array $a ): string {
+	// Nur einfache Werte: falsche Typen im Bildfeld sollen keine PHP-Meldungen geben.
+	$image = isset( $a['image'] ) && is_array( $a['image'] ) ? array_filter( $a['image'], 'is_scalar' ) : array();
+	// Das Bild ist Inhalt: es behält seinen Alternativtext.
+	$img = mlab_blocks_image_tag(
+		$image,
+		'full',
+		array(
+			'fetchpriority' => 'high',
+			'sizes'         => '100vw',
+		)
+	);
+
+	$title = mlab_blocks_str( $a, 'title' );
+	if ( '' === $title ) {
+		$title = wp_strip_all_tags( get_the_title() );
+	}
+	$text = mlab_blocks_str( $a, 'text' );
+
+	return '<section class="startbild' . ( '' === $img ? ' ohne-bild' : '' ) . '">' . $img
+		. '<div class="startbild-text"><h1>' . esc_html( $title ) . '</h1>'
+		. ( '' !== $text ? '<p>' . mlab_blocks_inline( $text ) . '</p>' : '' )
+		. mlab_blocks_button( mlab_blocks_str( $a, 'button_text' ), mlab_blocks_button_href( mlab_blocks_str( $a, 'button_link' ), '' ) )
+		. '</div></section>';
 }

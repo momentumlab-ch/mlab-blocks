@@ -1,0 +1,71 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mlab-blocks/startbild",
+	"title": "Startbild",
+	"category": "mlab-blocks",
+	"icon": "format-image",
+	"description": "Grosses Bild mit Titel, Text und Knopf für den Anfang der Seite.",
+	"textdomain": "mlab-blocks",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"image": {
+			"type": "object",
+			"default": {}
+		},
+		"button_text": {
+			"type": "string",
+			"default": ""
+		},
+		"button_link": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": true
+	},
+	"editorScript": "mlab-blocks-editor",
+	"editorStyle": "mlab-blocks-editor",
+	"render": "file:./render.php",
+	"mlab": {
+		"fields": [
+			{
+				"key": "title",
+				"label": "Titel",
+				"type": "text",
+				"help": "Leer lassen für den Seitentitel."
+			},
+			{
+				"key": "text",
+				"label": "Text",
+				"type": "textarea"
+			},
+			{
+				"key": "image",
+				"label": "Bild",
+				"type": "image"
+			},
+			{
+				"key": "button_text",
+				"label": "Knopf: Text",
+				"type": "text"
+			},
+			{
+				"key": "button_link",
+				"label": "Knopf: Link",
+				"type": "url",
+				"help": "Leer lassen für die Anfrageseite."
+			}
+		],
+		"preview": "render"
+	}
+}

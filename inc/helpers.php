@@ -8,6 +8,13 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Neutrale Darstellung: Das Theme meldet add_theme_support( 'mlab-blocks' ) an.
+ */
+function mlab_blocks_is_neutral(): bool {
+	return (bool) current_theme_supports( 'mlab-blocks' );
+}
+
+/**
  * Text eines Attributs, ohne Leerraum am Rand.
  *
  * @param array<string, mixed> $attrs Attribute.
@@ -72,19 +79,19 @@ function mlab_blocks_button_href( string $link, string $angebot ): string {
 /**
  * Ein Knopf.
  *
- * @param string $text  Text.
- * @param string $href  Link.
- * @param string $class Klassen.
- * @param string $style Inline-Stil (optional, aus dem Design).
+ * @param string $text    Text.
+ * @param string $href    Link.
+ * @param string $classes Klassen.
+ * @param string $style   Inline-Stil (optional, aus dem Design).
  */
-function mlab_blocks_button( string $text, string $href, string $class = 'btn btn-go', string $style = '' ): string {
+function mlab_blocks_button( string $text, string $href, string $classes = 'btn btn-go', string $style = '' ): string {
 	if ( '' === $text ) {
 		return '';
 	}
 
 	return sprintf(
 		'<a class="%1$s" href="%2$s"%3$s>%4$s</a>',
-		esc_attr( $class ),
+		esc_attr( $classes ),
 		esc_url( $href ),
 		'' !== $style ? ' style="' . esc_attr( $style ) . '"' : '',
 		esc_html( $text )
@@ -141,6 +148,69 @@ function mlab_blocks_background( $image, string $preset ): array {
 	}
 
 	return array( '' !== $preset ? sanitize_html_class( $preset ) : '', '' );
+}
+
+/**
+ * Bild als <img>: aus der Mediathek (mit srcset), sonst mit der gespeicherten Adresse, sonst ''.
+ *
+ * @param mixed                $image Bildfeld.
+ * @param string               $size  Bildgrösse.
+ * @param array<string, mixed> $attrs Weitere Attribute; sie gehen den Vorgaben vor.
+ */
+function mlab_blocks_image_tag( $image, string $size = 'large', array $attrs = array() ): string {
+	if ( ! is_array( $image ) ) {
+		return '';
+	}
+	// Bilder mit hoher Priorität werden nicht verzögert geladen.
+	$attrs = array_merge(
+		array(
+			'alt'     => mlab_blocks_image_alt( $image ),
+			'loading' => 'high' === ( $attrs['fetchpriority'] ?? '' ) ? false : 'lazy',
+		),
+		$attrs
+	);
+
+	if ( ! empty( $image['id'] ) ) {
+		$html = wp_get_attachment_image( (int) $image['id'], $size, false, $attrs );
+		if ( '' !== $html ) {
+			return $html;
+		}
+	}
+
+	$url = isset( $image['url'] ) ? esc_url( (string) $image['url'] ) : '';
+	if ( '' === $url ) {
+		return '';
+	}
+	$html = '<img src="' . $url . '"';
+	foreach ( $attrs as $name => $value ) {
+		if ( null !== $value && false !== $value ) {
+			$html .= ' ' . $name . '="' . esc_attr( (string) $value ) . '"';
+		}
+	}
+
+	return $html . '>';
+}
+
+/**
+ * Bild einer Hülle: neutral als <img>, sonst als Hintergrund. Ohne Bild bleibt die Klasse aus dem Design.
+ *
+ * @param mixed                $image  Bildfeld.
+ * @param string               $preset Klasse aus dem Design.
+ * @param string               $size   Bildgrösse des <img>.
+ * @param array<string, mixed> $attrs  Attribute des <img>.
+ * @return array{0: string, 1: string, 2: string} Zusätzliche Klasse, Stil-Angabe und <img>.
+ */
+function mlab_blocks_visual( $image, string $preset, string $size = 'large', array $attrs = array() ): array {
+	if ( mlab_blocks_is_neutral() ) {
+		$img = mlab_blocks_image_tag( $image, $size, $attrs );
+		if ( '' !== $img ) {
+			return array( '', '', $img );
+		}
+		$image = null;
+	}
+	[ $bg_class, $style ] = mlab_blocks_background( $image, $preset );
+
+	return array( $bg_class, $style, '' );
 }
 
 /**

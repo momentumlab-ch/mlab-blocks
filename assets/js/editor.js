@@ -1,4 +1,4 @@
-/* MomentumLab Blocks: ein Formular für alle Blöcke. Ausgewählt zeigt der Block seine Felder, sonst die Vorschau. */
+/* MomentumLab Blocks: ein Formular für alle Blöcke. Ausgewählt zeigt der Block seine Felder (falls er welche hat), sonst die Vorschau. */
 ( function ( wp, config ) {
 	'use strict';
 
@@ -201,20 +201,23 @@
 
 	( config.blocks || [] ).forEach( function ( block ) {
 		block.title = block.title || block.name;
+		// Ohne Felder gibt es kein Formular: dann bleibt die Vorschau auch ausgewählt stehen.
+		block.fields = Array.isArray( block.fields ) ? block.fields : [];
 
 		wp.blocks.registerBlockType( block.name, {
 			edit: function ( props ) {
 				var blockProps = be.useBlockProps( { className: 'mlab-b-block' } );
+				var editing = props.isSelected && block.fields.length > 0;
 				if ( block.container ) {
 					return el( 'div', blockProps,
-						props.isSelected ? form( block, props ) : ( block.preview === 'bar' ? bar( block, props ) : preview( block.name, props ) ),
+						editing ? form( block, props ) : ( block.preview === 'bar' ? bar( block, props ) : preview( block.name, props ) ),
 						el( 'div', { className: 'mlab-b-inner' },
 							block.innerLabel ? el( 'span', { className: 'mlab-b-innerlabel' }, block.innerLabel ) : null,
 							el( be.InnerBlocks, { allowedBlocks: block.allowed || undefined, renderAppender: be.InnerBlocks.ButtonBlockAppender } )
 						)
 					);
 				}
-				return el( 'div', blockProps, props.isSelected ? form( block, props ) : preview( block.name, props ) );
+				return el( 'div', blockProps, editing ? form( block, props ) : preview( block.name, props ) );
 			},
 			save: function () {
 				return block.container ? el( be.InnerBlocks.Content ) : null;
