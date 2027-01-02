@@ -5,10 +5,11 @@
 - Für Websites mit dem Theme SID ändert sich nichts: Die Seiten sehen gleich aus wie bisher.
 - Die Blöcke funktionieren neu auch mit anderen Themes. Damit ein Theme die neue Darstellung bekommt, muss es «mlab-blocks» ausdrücklich unterstützen.
 - Für diese Themes bringt das Plugin eine eigene Bildvergrösserung für die Galerie und einen eigenen Saison-Umschalter mit.
-- Für diese Themes werden Bilder in der passenden Grösse geladen, je nach Bildschirm.
+- Für diese Themes werden die Bilder in Seitenkopf, Startbild, Text mit Bild und Galerie in der passenden Grösse geladen, je nach Bildschirm.
 - Neuer Block «Startbild» für diese Themes: grosses Bild mit Titel, Text und Knopf.
 - Andere Plugins können eigene Blöcke unter «MomentumLab» ergänzen.
 - Die Suche nach Updates ist repariert: Es fehlten Dateien, dadurch konnte die Website beim Prüfen mit einem Fehler abbrechen.
+- Websites mit 1.2.0 oder älter: Diese Version einmal von Hand als ZIP hochladen, danach laufen Updates wieder von selbst.
 
 ## 1.2.0
 
