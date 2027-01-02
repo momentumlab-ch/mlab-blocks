@@ -355,6 +355,20 @@ function wp_enqueue_script( $handle, ...$args ) {
 
 function wp_localize_script( $handle, $name, $data ) {
 	$GLOBALS['mlab_blocks_test_assets']['l10n'][ $name ] = $data;
+	// Jeder Aufruf gibt die Texte in WordPress ein weiteres Mal aus.
+	$GLOBALS['mlab_blocks_test_assets']['l10n_calls'][] = $name;
+}
+
+function wp_script_is( $handle, $status = 'enqueued' ) {
+	return isset( $GLOBALS['mlab_blocks_test_assets']['script'][ $handle ] );
+}
+
+function is_admin() {
+	return $GLOBALS['mlab_blocks_test_env']['admin'] ?? false;
+}
+
+function wp_is_serving_rest_request() {
+	return $GLOBALS['mlab_blocks_test_env']['rest'] ?? false;
 }
 
 function current_user_can( $capability ) {

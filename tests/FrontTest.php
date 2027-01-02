@@ -57,6 +57,41 @@ final class FrontTest extends TestCase {
 		$this->assertSame( array(), $GLOBALS['mlab_blocks_test_assets'] );
 	}
 
+	// Synchronisierte Vorlagen, Widgets und Archive: erst das Rendern zeigt, dass der Block da ist.
+	private function render( string $block ): string {
+		return apply_filters( 'render_block_mlab-blocks/' . $block, '<ul class="gallery"></ul>' );
+	}
+
+	public function test_rendering_a_block_loads_the_front(): void {
+		foreach ( array( 'galerie', 'seitenkopf' ) as $block ) {
+			$GLOBALS['mlab_blocks_test_assets'] = array();
+			$this->assertSame( '<ul class="gallery"></ul>', $this->render( $block ) );
+			$this->assertArrayHasKey( 'mlab-blocks-front', $GLOBALS['mlab_blocks_test_assets']['style'] );
+			$this->assertArrayHasKey( 'mlab-blocks-front', $GLOBALS['mlab_blocks_test_assets']['script'] );
+		}
+	}
+
+	public function test_rendering_without_support_loads_nothing(): void {
+		mlab_blocks_test_set_support( false );
+		$this->render( 'galerie' );
+		$this->assertSame( array(), $GLOBALS['mlab_blocks_test_assets'] );
+	}
+
+	public function test_texts_are_added_once(): void {
+		mlab_blocks_enqueue_front();
+		$this->render( 'galerie' );
+		$this->render( 'galerie' );
+		$this->assertSame( array( 'mlabBlocksFront' ), $GLOBALS['mlab_blocks_test_assets']['l10n_calls'] );
+	}
+
+	public function test_editor_preview_loads_nothing(): void {
+		foreach ( array( 'admin', 'rest' ) as $context ) {
+			mlab_blocks_test_set_env( array( $context => true ) );
+			$this->render( 'galerie' );
+			$this->assertSame( array(), $GLOBALS['mlab_blocks_test_assets'], $context );
+		}
+	}
+
 	public function test_nothing_is_enqueued_on_archives(): void {
 		mlab_blocks_test_set_env(
 			array(

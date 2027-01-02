@@ -1,8 +1,8 @@
 // Gemeinsame Testbasis. Unter Windows bleibt der installierte Browser beim Beenden
 // manchmal hängen; Playwright wartet dann endlos. Darum dort selbst starten, über den
-// Debug-Port verbinden und nur kurz auf das Ende warten.
+// Debug-Port verbinden, nur kurz auf das Ende warten und sonst den Prozessbaum beenden.
 const { test, expect, chromium } = require( '@playwright/test' );
-const { spawn } = require( 'child_process' );
+const { spawn, spawnSync } = require( 'child_process' );
 const fs = require( 'fs' );
 const os = require( 'os' );
 const path = require( 'path' );
@@ -14,34 +14,54 @@ const programs = {
 
 const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
 
+// Der Browser schreibt den gewählten Port in sein Profil.
+async function debugPort( profile ) {
+	const file = path.join( profile, 'DevToolsActivePort' );
+	for ( let i = 0; i < 150; i++ ) {
+		await wait( 100 );
+		const port = fs.existsSync( file ) ? fs.readFileSync( file, 'utf8' ).split( '\n' )[ 0 ] : '';
+		if ( port ) {
+			return port;
+		}
+	}
+	throw new Error( 'Der Browser hat innert 15 Sekunden keinen Debug-Port geöffnet.' );
+}
+
 async function ownBrowser( { channel }, use ) {
+	const program = path.join( ...programs[ channel ] );
 	const profile = fs.mkdtempSync( path.join( os.tmpdir(), 'mlab-e2e-' ) );
 	const child = spawn(
-		path.join( ...programs[ channel ] ),
+		program,
 		[ '--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + profile, '--no-first-run', '--no-default-browser-check', 'about:blank' ],
 		{ stdio: 'ignore' }
 	);
-	const ended = new Promise( ( resolve ) => child.once( 'exit', resolve ) );
+	const ended = new Promise( ( resolve ) => child.once( 'exit', resolve ).once( 'error', resolve ) );
+	let browser;
 
-	// Der Browser schreibt den gewählten Port in sein Profil.
-	const portFile = path.join( profile, 'DevToolsActivePort' );
-	let port = '';
-	for ( let i = 0; i < 100 && ! port; i++ ) {
-		await wait( 100 );
-		port = fs.existsSync( portFile ) ? fs.readFileSync( portFile, 'utf8' ).split( '\n' )[ 0 ] : '';
-	}
-	const browser = await chromium.connectOverCDP( 'http://127.0.0.1:' + port );
-
-	await use( browser );
-
-	const session = await browser.newBrowserCDPSession();
-	await session.send( 'Browser.close' ).catch( () => {} );
-	await Promise.race( [ ended, wait( 5000 ) ] );
-	child.unref();
 	try {
-		fs.rmSync( profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 } );
-	} catch {
-		// Ein hängender Browser hält sein Profil fest; es liegt im Temp-Ordner.
+		const port = await debugPort( profile );
+		browser = await chromium.connectOverCDP( 'http://127.0.0.1:' + port ).catch( ( error ) => {
+			throw new Error( `Keine Verbindung zu ${ program } auf Port ${ port }: ${ error.message }` );
+		} );
+		await use( browser );
+	} finally {
+		if ( browser ) {
+			await browser
+				.newBrowserCDPSession()
+				.then( ( session ) => session.send( 'Browser.close' ) )
+				.catch( () => {} );
+			await Promise.race( [ ended, wait( 5000 ) ] );
+		}
+		// Nur den selbst gestarteten Prozess samt Unterprozessen beenden.
+		if ( child.pid && null === child.exitCode && null === child.signalCode ) {
+			spawnSync( 'taskkill', [ '/PID', String( child.pid ), '/T', '/F' ], { stdio: 'ignore' } );
+		}
+		child.unref();
+		try {
+			fs.rmSync( profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 } );
+		} catch {
+			// Ein hängender Browser hält sein Profil fest; es liegt im Temp-Ordner.
+		}
 	}
 }
 

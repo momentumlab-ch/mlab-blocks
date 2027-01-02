@@ -107,6 +107,13 @@ test.describe( 'Galerie', () => {
 	} );
 } );
 
+test( 'Galerie in einer synchronisierten Vorlage öffnet den Dialog', async ( { page } ) => {
+	await open( page, 'e2e-muster' );
+	await first( page ).nth( 0 ).click();
+	await expect( dialog( page ) ).toBeVisible();
+	await expect( caption( page ) ).toHaveText( 'Einzelbild' );
+} );
+
 test.describe( 'Saison', () => {
 	const html = ( page ) => page.locator( 'html' );
 

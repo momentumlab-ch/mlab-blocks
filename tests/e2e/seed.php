@@ -90,4 +90,20 @@ $mlab_page(
 
 $mlab_page( 'e2e-ohne', "<!-- wp:paragraph -->\n<p>Nur Text.</p>\n<!-- /wp:paragraph -->" );
 
+// Galerie in einer synchronisierten Vorlage: im Seiteninhalt steht nur der Verweis.
+$mlab_found   = get_page_by_path( 'e2e-vorlage', OBJECT, 'wp_block' );
+$mlab_pattern = wp_insert_post(
+	wp_slash(
+		array(
+			'ID'           => $mlab_found ? $mlab_found->ID : 0,
+			'post_type'    => 'wp_block',
+			'post_status'  => 'publish',
+			'post_name'    => 'e2e-vorlage',
+			'post_title'   => 'e2e-vorlage',
+			'post_content' => $mlab_block( 'galerie', array( 'items' => array( array( 'image' => $mlab_d ) ) ) ),
+		)
+	)
+);
+$mlab_page( 'e2e-muster', '<!-- wp:block {"ref":' . $mlab_pattern . '} /-->' );
+
 echo "Testdaten bereit.\n";
